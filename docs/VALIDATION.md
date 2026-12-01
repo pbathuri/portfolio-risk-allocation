@@ -1,4 +1,18 @@
-# Current verification — November 3, 2026
+# Verification record
+
+## December 1 — submitted feature-comparison branch
+
+Audited PR #1 at commit `477ac2a16b7e60ff5174c0e09d4ce2b47bb44ea8` in an isolated temporary checkout, without modifying the student's branch. All 20 tests passed. Both real-data commands reproduced the reported original-window ridge metrics on 103 validation observations:
+
+| Features | RMSE (rounded) | Zero-mean R² (rounded) |
+|---|---:|---:|
+| Lag-only | 0.015498 | -0.065935 |
+| Lags + rolling | 0.015595 | -0.079350 |
+
+The final period was not scored. PR #1 remains unmerged, with an empty description template and no recorded peer review. Passing these checks supports the submitted original-window result; it is not a full approval of all code or methods. Earlier-window, covariance, dashboard and freeze deliverables were not found on the shared branches. Local unpublished work may exist.
+
+## November 3 — starter verification
+
 
 The primary workflow uses the openly licensed UCI Istanbul Stock Exchange dataset. Jane Street competition data is not used.
 

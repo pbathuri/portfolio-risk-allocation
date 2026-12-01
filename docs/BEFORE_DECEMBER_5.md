@@ -1,28 +1,52 @@
-# Before Saturday, December 5 — working dashboard and method freeze
+# Before Saturday, December 5 — finish and verify the development results
 
-**Due: December 5, 2026, 10 a.m. Eastern.** Complete the [November 28 result package](BEFORE_NOVEMBER_28.md) first. This checkpoint prepares the project for final scoring; it does not authorize scoring early.
+**Due: December 5, 2026, 10 a.m. Eastern. Updated after the December 1 repository audit.** The first priority is the unfinished forecast and covariance comparison. Dashboard and final-evaluation preparation follow only when those results are reviewable. Keep the final 103 observations unscored.
 
-## Learn before building the presentation
+## What is verified, and what is still missing
 
-Work through [lesson 5](LEARNING_GUIDE.md#5-make-a-chart-someone-else-can-check) and [lesson 6](LEARNING_GUIDE.md#6-freeze-evaluate-and-explain-uncertainty).
+Andrew's [PR #1](https://github.com/pbathuri/portfolio-risk-allocation/pull/1), head `477ac2a`, remains open. On December 1, all 20 tests passed in an isolated checkout and both original-window ridge scores reproduced: RMSE 0.015498 for lag-only and 0.015595 with rolling features. The PR body is still an empty template and no peer review is recorded.
 
-- **Andrew:** practice writing one claim with its evidence and limitation. Work the toy paired-loss/bootstrap exercise before implementing the final evaluator. Test it on development or synthetic data only.
-- **Manish:** trace three dashboard values back to the saved tables. Explain how a display filter differs from choosing a model, then review the evaluator's date boundaries and pairing.
-- **Both:** explain what changes after the freeze: configuration choices stop, while identical reproduction and documented bug fixes remain possible. Do not open final scoring as a practice exercise.
+No new shared commits were found since the previous audit. Earlier-window results, covariance code/results, the dashboard and a freeze document are not visible on the shared branches. This does not tell us what is finished locally: push existing work first instead of redoing it. See [VALIDATION.md](VALIDATION.md) for the verification limits.
 
-## Andrew — report and evaluation specification
+## By Wednesday, December 2 — make the work reviewable
 
-- [ ] Resolve PR feedback and consolidate the three-window forecast comparison. Recommend one feature set using all development evidence; retain zero, training mean and persistence as benchmarks. Keep alpha=1 unless a separately documented development-only decision is approved before the freeze.
-- [ ] Draft the 2–3 page report: question, data/attribution, chronology, features, forecast comparison, covariance comparison and limitations. Insert real development tables and figures. Mark final results as pending.
-- [ ] Implement the final-evaluation entry point and test it only on synthetic or development data. It must require an explicit opt-in and record the frozen commit/configuration, source hash, versions, dates and output path. The default starter must continue to withhold test scoring.
-- [ ] Write `docs/results/freeze.md` with the selected features, ridge setting, benchmark definitions, covariance estimator/version/rate, weights, preprocessing, update timing, missing-data handling and metrics. List every development experiment; do not hide negative results.
+- [ ] **Andrew:** Fill in PR #1 with commands, results, test evidence and limitations. Correct the Python-version and commit placeholders in the checkpoint note. Push any local static-covariance work on a separate branch and link it.
+- [ ] **Manish:** Push your current earlier-window and online-covariance work, even if it needs a draft PR. If nothing runs yet, share the smallest failing example, error and next step. Review Andrew's PR by reproducing the original-window results and recording what matched.
+- [ ] **Both:** Agree on file ownership and a common base commit. Andrew owns the static estimate and combined result note; Manish owns the earlier windows and online estimate. Ask the maintainer to merge reviewed changes; do not assume PR #1 is already on main.
 
-## Manish — dashboard and independent checks
+## Andrew — static benchmark and forecast summary
 
-- [ ] Build a local dashboard with three views: forecast error comparison by development window; static/online basket variance over validation dates; data and run provenance. Use saved outputs. Controls must not retrain or tune on final labels.
-- [ ] Reconcile at least three displayed numbers with the saved tables. Confirm that sample counts and dates remain visible and that missing final results are labeled pending.
-- [ ] Reproduce Andrew's selected forecast configuration and have Andrew reproduce the covariance comparison. Record commands, environment and any discrepancies.
-- [ ] Review the final-evaluation tests and `freeze.md`, especially training-only preprocessing, the two-observation delay, and no duplicate state updates. Run CI and make a clean-install rehearsal.
+Start with [lessons 2–3](LEARNING_GUIDE.md#2-compare-models-fairly). Hand-check the metric and two-series covariance before implementing the real calculation.
+
+- [ ] Complete the fixed sample-covariance benchmark (`ddof=1`) using the [November 21 timing contract](BEFORE_NOVEMBER_21.md). Export one variance estimate for each of the 103 original validation dates; do not fit on the validation outcomes.
+- [ ] Test the hand calculation, matrix dimensions/symmetry, finite values and nonnegative basket variance within a stated tolerance. Record series order, weights, source hash and initialization dates.
+- [ ] Combine your original-window results with Manish's Earlier 1 and Earlier 2 tables. The result should have 15 rows: five model/feature configurations per window. Recommend a forecast specification using all three windows; mark it provisional if any window is missing.
+- [ ] Own `docs/results/week2.md`: the forecast table, static/online error table, one chart, interpretation, commands and attribution. Include unfavorable results and explicitly list anything unfinished.
+
+## Manish — earlier windows and online covariance
+
+Start with [lessons 2 and 4](LEARNING_GUIDE.md#2-compare-models-fairly). Trace the training/validation boundaries and online update timeline before running the comparisons.
+
+- [ ] Finish Earlier 1 and Earlier 2 using the [November 14 dates](BEFORE_NOVEMBER_14.md), both ridge variants and the three baselines. Keep alpha=1, identical scoring rows and training-only preprocessing. Reuse Andrew's feature switch, rather than creating a competing implementation.
+- [ ] Complete one actual `precise` exponentially weighted covariance integration with fixed update rate 0.05. Record the installed version, estimator and parameter meaning. Verify a synthetic example first.
+- [ ] Produce online estimates on the same 103 dates as Andrew. Test that rows t−1 and t cannot affect the variance saved for t and that every eligible row updates the state exactly once. Use the shared initialization history and weights without retuning.
+- [ ] Review Andrew's combined note and independently reproduce one of his static estimates. Andrew should similarly reproduce one of your online estimates.
+
+## By Friday, December 4 — join the evidence
+
+- [ ] One-to-one join the daily outputs on date: `date`, `static_variance`, `online_variance`, `squared_basket_return`. Expect 103 unique validation dates. Explain any missing row; do not silently drop it.
+- [ ] Submit a two-row error table with static/online MAE against the same squared basket-return proxy, counts and dates. This noisy variance proxy is not a measure of trading profit.
+- [ ] Push PRs with passing tests, commands and peer reproduction notes. Keep generated daily files under `outputs/week2/`; commit the attributed summary. A branch link with evidence is the handoff, not a verbal completion claim.
+
+## Only after the comparisons are complete
+
+Use [lessons 5–6](LEARNING_GUIDE.md#5-make-a-chart-someone-else-can-check).
+
+**Andrew:** draft the 2–3 page report and `docs/results/freeze.md`. List selected features, baselines, settings, covariance/version/rate, preprocessing, timing, metrics and all development experiments. Implement and test any final-evaluation entry point on synthetic/development data only; default runs must still withhold the final test.
+
+**Manish:** build a minimal local dashboard from saved development outputs: forecast comparison, covariance comparison and run provenance. Reconcile three displayed values against the tables. Controls must not refit models or read final targets. Review Andrew's evaluator and freeze proposal.
+
+A draft report can describe the question and methods while experiments are pending, but its findings and the dashboard must not invent missing results.
 
 ## Freeze requirements
 
@@ -35,4 +59,8 @@ The maintainer must approve the freeze PR before either person runs the final te
 - Uncertainty: paired moving-block bootstrap of per-observation loss differences, block length 5, 200 resamples, seed 42, with a percentile 95% interval. For forecasting compare squared error with zero; for covariance compare online versus static absolute errors. Sample the same blocks for both methods, truncate each replicate to the original length, and state that the short correlated sample limits precision. Any extra sensitivity analysis must be specified before scoring.
 - Independent reproduction may rerun identical frozen code; it must not select different settings. Bug fixes require a new commit, an explanation and a disclosed rerun.
 
-**Bring:** a working development dashboard, report draft, green tests, review links and `freeze.md`. Leave the final period unscored until the freeze is approved. Aim to resolve integration blockers by Wednesday, December 2; use the remaining time for verification rather than extra features.
+## Saturday decision
+
+Bring the result links and a two-minute explanation each: what you ran, what you learned and what is blocked. If the comparisons, peer checks, tested evaluator and freeze document are complete, the maintainer can approve the freeze and the [December 12 release plan](BEFORE_DECEMBER_12.md) can proceed.
+
+If those prerequisites are incomplete, keep final scoring locked and agree a narrower prototype presentation or a revised release date. December 12 remains the target, not a reason to skip validation. Dashboard polish, hosting and extra models are the first things to defer.
