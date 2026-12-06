@@ -1,5 +1,9 @@
 # Verification record
 
+## December 6 — submission status
+
+Rechecked remote branches and PR #1. The submitted head remains `477ac2a`; main contains documentation updates, not additional student implementations. No new shared results, reviews or covariance/dashboard/freeze artifacts were found. Existing CI remains successful. December 1 test and real-data reproduction results below still refer to that same PR head; tests were not rerun for this documentation-only update. Unpublished local progress is unknown.
+
 ## December 1 — submitted feature-comparison branch
 
 Audited PR #1 at commit `477ac2a16b7e60ff5174c0e09d4ce2b47bb44ea8` in an isolated temporary checkout, without modifying the student's branch. All 20 tests passed. Both real-data commands reproduced the reported original-window ridge metrics on 103 validation observations:

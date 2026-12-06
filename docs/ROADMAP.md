@@ -1,39 +1,26 @@
-# Completion plan — December 12
+# Completion plan — December 12 review
 
-**Final review: Saturday, December 12, 2026, at 10 a.m. Eastern.** This replaces the original December 5 completion date. Plan for 6–8 hours per person in each full week, with a lighter Thanksgiving week. Finish the pending experiments before adding presentation work.
+**Review: Saturday, December 12, 2026, at 10 a.m. Eastern.** Completion remains conditional on the evidence gates. The [current weekly checklist](BEFORE_DECEMBER_12.md) supersedes earlier calendar deadlines; the prior checklists retain the experiment definitions.
 
-Current assignment: [December 5 checklist](BEFORE_DECEMBER_5.md), revised after the December 1 audit. The [November 28 package](BEFORE_NOVEMBER_28.md) remains unfinished in the shared repo; complete those comparisons before dashboard/freeze work. Final target: [December 12](BEFORE_DECEMBER_12.md), conditional on the review gates.
+## Repository audit — December 6
 
-## Repository audit — December 1
+No new shared submissions were found since December 1. PR #1 is still open at `477ac2a`, with its description and peer review incomplete. Its existing CI passes; on December 1 the original-window results were reproduced and 20 tests passed. No fresh test run is claimed in this submission audit.
 
-| Item | Evidence in the shared repo | Remaining work |
-|---|---|---|
-| Data and starter | UCI download-to-baseline results recorded; tests and notebook workflow on main | Students independently reproduce the selected runs |
-| Feature ablation | Andrew's [PR #1](https://github.com/pbathuri/portfolio-risk-allocation/pull/1), head 477ac2a, has original-window results and passing CI; all 20 tests and both ridge scores independently reproduced December 1 | Complete PR description/environment details, peer review and maintainer merge |
-| Earlier windows | Submission note still has a placeholder; no separate results branch found | Manish publishes both windows and reproduction evidence |
-| Covariance comparison | Method specified, but no implementation or result table found on shared branches | Static and precise estimators, timing tests and aligned daily outputs |
-| Dashboard and final report | Requirements only | Build from verified outputs and review figures |
-| Final test | Starter leaves 103 observations unscored | Review freeze first; implement and run final evaluation afterward |
+Earlier forecast windows, static/online covariance code and results, dashboard, and method-freeze evidence are not visible in shared branches. Unpublished local work may exist. This is a readiness audit, not a claim that no work has been done locally or an approval to merge the open PR.
 
-No new shared commits were found since the previous audit. This is a submission/readiness audit with targeted PR verification, not approval of the unmerged code. Work kept locally may exist; push it for review. Green CI does not establish scientific correctness.
+## This week's sequence
 
-## Milestones and ownership
-
-| Due | Andrew | Manish | Completion gate |
+| Deadline | Andrew | Manish | Gate |
 |---|---|---|---|
-| **Nov 28, 10 a.m.** | Finish PR #1; consolidate forecast table; implement static covariance | Review PR #1; finish earlier windows; implement precise online covariance | 15-row forecast table, two-row covariance error table, 103 aligned daily covariance rows, tests and peer reproduction |
-| **Dec 5, 10 a.m.** | Finish static benchmark and combined forecast evidence; then draft report/freeze | Finish earlier windows and online benchmark; then minimal dashboard and independent checks | Required comparisons and peer checks complete; freeze considered only after evaluator tests and documentation are ready; final test stays unscored |
-| **Dec 8** | Run frozen final evaluation once and save manifests/metrics | Independently reproduce frozen outputs and check dashboard reconciliation | Traceable final results and discrepancies resolved without tuning to test outcomes |
-| **Dec 10** | Finish findings, uncertainty and limitations | Complete clean-environment instructions and demo rehearsal | Release candidate: report, dashboard, reproduction commands and contribution record |
-| **Dec 12, 10 a.m.** | Present forecast findings | Present risk comparison and reproduce one result | Five-minute joint demo, 2–3 page report, reviewed code, green CI and final release record |
+| **Dec 7** | Complete PR description; push static work and result evidence | Push earlier-window/online work; reproduce and review PR #1 | Branch links, actual status and named blockers visible |
+| **Dec 8** | Complete static benchmark and combined forecast note; propose freeze | Finish earlier windows/online benchmark; align outputs and cross-check | 15 forecast rows, 103 aligned covariance dates, comparison table, tests and peer reproduction; maintainer decides readiness |
+| **Dec 9, conditional** | Run approved frozen final evaluation | Independently reproduce the frozen result | Only after reviewed implementation, tested evaluator and method freeze |
+| **Dec 10–11, conditional** | Final report, uncertainty and limitations | Minimal dashboard, reconciled outputs and clean setup | Reviewed release candidate and rehearsed demo |
+| **Dec 12** | Explain forecast evidence | Explain covariance/pipeline evidence | Complete release if all gates passed; otherwise an explicitly incomplete prototype with revised dates |
 
-Use one primary owner per shared result note and reciprocal PR review. The maintainer approves merges and the final method freeze. Record a brief description of any assisted work and the checks you performed in the PR; do not commit conversations.
+The [December 5 freeze protocol](BEFORE_DECEMBER_5.md#freeze-requirements) is unchanged. If development evidence is incomplete on December 8, keep the test locked and follow the prototype route in the current checklist. Do not silently drop `precise`, independent reproduction or final-evaluation safeguards to meet the calendar.
 
-## If a gate slips
-
-Share blockers by November 25 and resolve integration issues by December 2. Cut extra model experiments, chart polish and hosting first. Keep the single feature comparison, one actual precise integration, both covariance benchmarks, leakage checks and reproducible evidence. The dashboard can run locally; no cloud deployment is required.
-
-Do not silently turn an incomplete method into a completed result. If the December 5 freeze gate fails, keep final scoring locked and agree a revised release scope/date. A methods prototype can still be presented, explicitly labeled as such.
+Use separate branches and reciprocal PR reviews. The maintainer approves merges and the freeze. Keep chat transcripts out of the repo; record methods, results, contribution and verification evidence in concise PRs and reports.
 
 ## Research choices
 

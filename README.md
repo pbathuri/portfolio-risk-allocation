@@ -1,6 +1,6 @@
 # Global Return Forecasting & Risk Monitor
 
-A DSC project for two people, with final review on **December 12, 2026**: test whether lagged international market returns help predict the published S&P return series, then compare static and adaptive covariance estimates.
+A DSC project for two people, with a readiness/final review on **December 12, 2026**: test whether lagged international market returns help predict the published S&P return series, then compare static and adaptive covariance estimates.
 
 The first real-data run is complete. On validation, ridge regression scored **−0.079 zero-mean R²**, below the zero-return benchmark. The next step is to test whether the rolling features help and whether the result is stable across earlier time periods. [Results and reproduction details](docs/REAL_DATA_VERIFICATION.md).
 
@@ -39,7 +39,7 @@ This is a small research study. It does not establish current-market performance
 - **Next:** one feature ablation, development-period stability checks, static versus online covariance, and a focused results dashboard.
 - **Final:** freeze the method, evaluate the reserved period once, and publish a short report with reproducible evidence.
 
-**Next deadline:** [work due December 5](docs/BEFORE_DECEMBER_5.md). If you still need setup, use the [first checklist](docs/BEFORE_SATURDAY.md). The [completion plan](docs/ROADMAP.md) sets the November 28, December 5 and December 12 deliverables.
+**Next deadline:** [work due December 12](docs/BEFORE_DECEMBER_12.md). If you still need setup, use the [first checklist](docs/BEFORE_SATURDAY.md). The [completion plan](docs/ROADMAP.md) now includes a December 8 readiness decision. Final scoring requires an approved method freeze; otherwise December 12 is a prototype review.
 
 ## Repository guide
 
