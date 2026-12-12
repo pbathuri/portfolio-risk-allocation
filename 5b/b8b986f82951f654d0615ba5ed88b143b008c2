@@ -1,0 +1,27 @@
+README.md
+  s_eb71deaaf9a1c3::t_924ec95649f4f2 3,42
+docs/BEFORE_DECEMBER_12.md
+  s_eb71deaaf9a1c3::t_c3556f11e8abfe 1,3-5
+docs/BEFORE_DECEMBER_19.md
+  s_eb71deaaf9a1c3::t_378c73592af030 1-38
+docs/ROADMAP.md
+  s_eb71deaaf9a1c3::t_4d7ffc26194ad0 1,3,5,7-13,15,17,19-21,23
+docs/VALIDATION.md
+  s_eb71deaaf9a1c3::t_1a494d7c13a670 3-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5bb8b986f82951f654d0615ba5ed88b143b008c2",
+  "prompts": {},
+  "sessions": {
+    "s_eb71deaaf9a1c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a1a3d8-a044-7180-a612-90dd391e590f",
+        "model": "unknown"
+      },
+      "human_author": "pbathuri <taaffeite.aart@gmail.com>"
+    }
+  }
+}
