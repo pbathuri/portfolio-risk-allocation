@@ -48,8 +48,8 @@ The final test remains withheld in both run manifests.
 ## Version and Environment
 
 - Updated main base: `f23f650`
-- Python: `3.14.9` (confirm with `python --version` before submitting)
-- PR commit: [fill in after committing this work]
+- Python: `3.14.10`
+- PR commit: 477ac2a
 
 ## Limitations
 
