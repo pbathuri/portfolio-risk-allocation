@@ -1,3 +1,0 @@
-- [ ] **Andrew:** Fix the isolated-test import, resolve PR feedback, and combine the forecast and static/online covariance results into one short report with a comparison table and chart.
-- [ ] **Manish:** Finish the earlier-window results and online covariance comparison, then reproduce and review Andrew’s PRs so the completed work is ready to merge.
-- [ ] **Both — by December 19, 10 a.m.:** Reproduce the combined results, confirm tests pass, and prepare a five-minute wrap-up demo. List anything unfinished and agree on release readiness; keep the final test unscored until the method freeze is approved.

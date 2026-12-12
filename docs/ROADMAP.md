@@ -1,6 +1,6 @@
-# Completion plan — development review December 19
+# Completion plan — development review December 15
 
-Current work: [December 19 checklist](BEFORE_DECEMBER_19.md). The December 12 release gate was not met in the shared repository. December 19 is the next development checkpoint, not a guaranteed final release date. Final evaluation remains locked pending the missing comparisons and method review.
+Current work: [December 15 checklist](BEFORE_DECEMBER_15.md). The December 12 release gate was not met in the shared repository. December 15 is the submission and completion-assessment date. Use the [submission brief](SUBMISSION.md) for write-up, poster proposal and recognition requirements. Final evaluation remains locked pending the missing comparisons and method review.
 
 ## Repository audit — December 12
 
@@ -16,9 +16,9 @@ Static variance: 0.000139487546251; validation MAE against the squared basket-re
 
 ## Next handoff
 
-- **By December 16:** Andrew updates the covariance test and shares the output contract; Manish pushes earlier-window work and an online smoke test or precise blocker, and reviews both PRs.
-- **By December 19, 10 a.m. Eastern:** deliver the 15-row forecast table, 103 aligned covariance dates, two-method error table, chart and cross-reproduction evidence. Prioritize the missing methods over dashboard polish.
-- **At that review:** decide whether the methods are ready for the report/dashboard and freeze stage. Agree a final release date from the actual remaining work rather than opening the test set to satisfy a missed calendar deadline.
+- **By December 14:** Andrew updates the covariance test and shares the output contract; Manish pushes earlier-window work and an online smoke test or precise blocker, and reviews both PRs.
+- **By December 15, 10 a.m. Eastern:** deliver the 15-row forecast table, 103 aligned covariance dates, two-method error table, chart and cross-reproduction evidence. Prioritize the missing methods over dashboard polish.
+- **At that review:** decide whether the methods are ready for the report/dashboard and freeze stage. Assess whether the submitted work is a completed research project or a reproducible methods prototype; do not open the test set merely to meet the deadline.
 
 The [method-freeze requirements](BEFORE_DECEMBER_5.md#freeze-requirements) are unchanged. Separate branches and reciprocal review remain required; the maintainer approves merges and final scoring. This audit does not approve or merge either PR.
 

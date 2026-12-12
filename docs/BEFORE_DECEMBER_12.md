@@ -1,6 +1,6 @@
 # December 12 review — development prototype
 
-**Updated December 12:** Andrew has completed the PR #1 description and submitted a reproducible static covariance baseline in PR #2. Earlier-window and online covariance results are still not shared. The release gate is not met; use this review to present the verified development prototype. Continue with the [December 19 checklist](BEFORE_DECEMBER_19.md). The schedule below is retained as the prior plan, not a new claim that its deadlines were met.
+**Updated December 12:** Andrew has completed the PR #1 description and submitted a reproducible static covariance baseline in PR #2. Earlier-window and online covariance results are still not shared. The release gate is not met; use this review to present the verified development prototype. Continue with the [December 15 checklist](BEFORE_DECEMBER_15.md). The schedule below is retained as the prior plan, not a new claim that its deadlines were met.
 
 **Original review: Saturday, December 12, 2026, 10 a.m. Eastern.** December 12 remains the target for completion, but the current shared evidence does not yet satisfy the release requirements. This week's first step is to publish and verify the missing work, not open the final test.
 
