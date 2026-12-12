@@ -1,5 +1,15 @@
 # Verification record
 
+## December 12 — new submitted work verified
+
+PR #1 (`9866715`) now contains its findings, reproduction commands and environment details. PR #2 (`623435d`) adds the static covariance baseline. Both remain open with successful CI and no recorded peer reviews.
+
+In isolated checkouts, each branch's full suite passed 20 tests with `PYTHONPATH=src`. These are separate branch runs, not evidence that both PRs have been integrated. PR #2's real-data runner reproduced 103 validation observations, static variance `0.000139487546251`, and MAE against squared basket return `0.000179972265052`. Initialization used 308 observations from 2009-02-03 through 2010-04-22. The final test remained unscored.
+
+One test-portability issue remains: running only `test_portfolio_risk.py` without `PYTHONPATH` fails with `ModuleNotFoundError` because it imports `portfolio_risk` before adding `src` to `sys.path`. The full suite can mask this through test import order. Move path setup before that import and rerun isolated/full tests before approval.
+
+PR #2 exports `basket_return_squared`; earlier checklists call the same proxy `squared_basket_return`. Agree one name or explicitly map it before joining the online output. No earlier-window results, online covariance, combined risk comparison, dashboard or approved freeze were found on shared branches. This is targeted reproduction and readiness verification, not a full code-review approval.
+
 ## December 6 — submission status
 
 Rechecked remote branches and PR #1. The submitted head remains `477ac2a`; main contains documentation updates, not additional student implementations. No new shared results, reviews or covariance/dashboard/freeze artifacts were found. Existing CI remains successful. December 1 test and real-data reproduction results below still refer to that same PR head; tests were not rerun for this documentation-only update. Unpublished local progress is unknown.

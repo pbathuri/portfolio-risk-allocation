@@ -1,26 +1,26 @@
-# Completion plan — December 12 review
+# Completion plan — development review December 19
 
-**Review: Saturday, December 12, 2026, at 10 a.m. Eastern.** Completion remains conditional on the evidence gates. The [current weekly checklist](BEFORE_DECEMBER_12.md) supersedes earlier calendar deadlines; the prior checklists retain the experiment definitions.
+Current work: [December 19 checklist](BEFORE_DECEMBER_19.md). The December 12 release gate was not met in the shared repository. December 19 is the next development checkpoint, not a guaranteed final release date. Final evaluation remains locked pending the missing comparisons and method review.
 
-## Repository audit — December 6
+## Repository audit — December 12
 
-No new shared submissions were found since December 1. PR #1 is still open at `477ac2a`, with its description and peer review incomplete. Its existing CI passes; on December 1 the original-window results were reproduced and 20 tests passed. No fresh test run is claimed in this submission audit.
+| Item | Verified status | Next action |
+|---|---|---|
+| Original-window feature comparison | PR #1 at `9866715`; description completed; full branch suite passes 20 tests | Manish reproduces/reviews; maintainer handles merge |
+| Static covariance | PR #2 at `623435d`; 20 tests pass with PYTHONPATH; 103-date real result reproduced | Andrew fixes isolated test import order; Manish reproduces; maintainer reviews |
+| Earlier-window comparison | No published results found | Manish pushes both fixed-window tables |
+| Online covariance | No shared implementation/results found | Manish builds/verifies precise estimate against Andrew's benchmark |
+| Combined report/dashboard/freeze | Not present | Build only from completed, reviewed outputs; do not score final targets |
 
-Earlier forecast windows, static/online covariance code and results, dashboard, and method-freeze evidence are not visible in shared branches. Unpublished local work may exist. This is a readiness audit, not a claim that no work has been done locally or an approval to merge the open PR.
+Static variance: 0.000139487546251; validation MAE against the squared basket-return proxy: 0.000179972265052. See [verification details](VALIDATION.md). Tests were run on separate branches; an integrated result is still required. Unpublished local work may exist.
 
-## This week's sequence
+## Next handoff
 
-| Deadline | Andrew | Manish | Gate |
-|---|---|---|---|
-| **Dec 7** | Complete PR description; push static work and result evidence | Push earlier-window/online work; reproduce and review PR #1 | Branch links, actual status and named blockers visible |
-| **Dec 8** | Complete static benchmark and combined forecast note; propose freeze | Finish earlier windows/online benchmark; align outputs and cross-check | 15 forecast rows, 103 aligned covariance dates, comparison table, tests and peer reproduction; maintainer decides readiness |
-| **Dec 9, conditional** | Run approved frozen final evaluation | Independently reproduce the frozen result | Only after reviewed implementation, tested evaluator and method freeze |
-| **Dec 10–11, conditional** | Final report, uncertainty and limitations | Minimal dashboard, reconciled outputs and clean setup | Reviewed release candidate and rehearsed demo |
-| **Dec 12** | Explain forecast evidence | Explain covariance/pipeline evidence | Complete release if all gates passed; otherwise an explicitly incomplete prototype with revised dates |
+- **By December 16:** Andrew updates the covariance test and shares the output contract; Manish pushes earlier-window work and an online smoke test or precise blocker, and reviews both PRs.
+- **By December 19, 10 a.m. Eastern:** deliver the 15-row forecast table, 103 aligned covariance dates, two-method error table, chart and cross-reproduction evidence. Prioritize the missing methods over dashboard polish.
+- **At that review:** decide whether the methods are ready for the report/dashboard and freeze stage. Agree a final release date from the actual remaining work rather than opening the test set to satisfy a missed calendar deadline.
 
-The [December 5 freeze protocol](BEFORE_DECEMBER_5.md#freeze-requirements) is unchanged. If development evidence is incomplete on December 8, keep the test locked and follow the prototype route in the current checklist. Do not silently drop `precise`, independent reproduction or final-evaluation safeguards to meet the calendar.
-
-Use separate branches and reciprocal PR reviews. The maintainer approves merges and the freeze. Keep chat transcripts out of the repo; record methods, results, contribution and verification evidence in concise PRs and reports.
+The [method-freeze requirements](BEFORE_DECEMBER_5.md#freeze-requirements) are unchanged. Separate branches and reciprocal review remain required; the maintainer approves merges and final scoring. This audit does not approve or merge either PR.
 
 ## Research choices
 
